@@ -24629,13 +24629,15 @@ const MyWallet = ()=>{
             uri: origin,
             statement: statement,
             version: "1",
-            chainId: 1
+            chainId: 1,
+            nonce: "",
+            issuedAt: ""
         };
         const header = {
             t: "eip191"
         };
         const network = "ethereum";
-        let message = new (0, _signInWithWeb3.SIWW)({
+        let message = new (0, _signInWithWeb3.SIWWeb3)({
             header,
             payload,
             network
@@ -24659,7 +24661,7 @@ const MyWallet = ()=>{
                         children: "Sign Transaction"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 100,
+                        lineNumber: 103,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
@@ -24669,7 +24671,7 @@ const MyWallet = ()=>{
                         value: publicKey
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 101,
+                        lineNumber: 104,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -24679,13 +24681,13 @@ const MyWallet = ()=>{
                         children: " Sign In With Ethereum"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 102,
+                        lineNumber: 105,
                         columnNumber: 21
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/MyWallet.tsx",
-                lineNumber: 99,
+                lineNumber: 102,
                 columnNumber: 17
             }, undefined),
             publicKey == "" && sign == "" && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -24697,12 +24699,12 @@ const MyWallet = ()=>{
                             src: (0, _ethereumLogoPngDefault.default)
                         }, void 0, false, {
                             fileName: "src/MyWallet.tsx",
-                            lineNumber: 110,
+                            lineNumber: 113,
                             columnNumber: 25
                         }, undefined)
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 109,
+                        lineNumber: 112,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
@@ -24710,7 +24712,7 @@ const MyWallet = ()=>{
                         children: "Sign in With Ethereum"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 112,
+                        lineNumber: 115,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -24720,13 +24722,13 @@ const MyWallet = ()=>{
                         children: " Conect Wallet"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 113,
+                        lineNumber: 116,
                         columnNumber: 21
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/MyWallet.tsx",
-                lineNumber: 108,
+                lineNumber: 111,
                 columnNumber: 17
             }, undefined),
             sign && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
@@ -24736,7 +24738,7 @@ const MyWallet = ()=>{
                         children: "Verify Signature"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 120,
+                        lineNumber: 123,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
@@ -24747,7 +24749,7 @@ const MyWallet = ()=>{
                         onChange: (e)=>setSignature(e.target.value)
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 121,
+                        lineNumber: 124,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -24770,7 +24772,7 @@ const MyWallet = ()=>{
                         children: "Verify"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 122,
+                        lineNumber: 125,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -24784,7 +24786,7 @@ const MyWallet = ()=>{
                         children: "Back to Wallet"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 136,
+                        lineNumber: 139,
                         columnNumber: 21
                     }, undefined)
                 ]
@@ -133163,25 +133165,29 @@ function registerExportsForReactRefresh(module) {
 },{"react-refresh/runtime":"786KC"}],"dqOOs":[function(require,module,exports) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "SIWW", ()=>SIWW);
+parcelHelpers.export(exports, "Header", ()=>Header);
+parcelHelpers.export(exports, "Payload", ()=>Payload);
+parcelHelpers.export(exports, "SIWWeb3", ()=>SIWWeb3);
+parcelHelpers.export(exports, "Signature", ()=>Signature);
+parcelHelpers.export(exports, "SignatureMeta", ()=>SignatureMeta);
 var _defineProperty = require("@babel/runtime/helpers/defineProperty");
 var _definePropertyDefault = parcelHelpers.interopDefault(_defineProperty);
 var _random = require("@stablelib/random");
 var _signInWithEthereum = require("@web3auth/sign-in-with-ethereum");
 var _signInWithSolana = require("@web3auth/sign-in-with-solana");
 var _signInWithStarkware = require("@web3auth/sign-in-with-starkware");
-class SIWW {
+class SIWWeb3 {
     /**
    * Creates a parsed Sign-In with Ethereum Message object from a
    * string or an object. If a string is used an parser is called to
    * validate the parameter, otherwise the fields are attributed.
-   * @param param {SIWW} Sign message as a string or an object.
+   * @param param {SIWWeb3} Sign message as a string or an object.
    */ constructor(param){
         (0, _definePropertyDefault.default)(this, "header", void 0);
         (0, _definePropertyDefault.default)(this, "payload", void 0);
         (0, _definePropertyDefault.default)(this, "signature", void 0);
         (0, _definePropertyDefault.default)(this, "network", void 0);
-        (0, _definePropertyDefault.default)(this, "networkStruct", void 0);
+        (0, _definePropertyDefault.default)(this, "chain", void 0);
         switch(param.network){
             case "solana":
                 {
@@ -133191,7 +133197,7 @@ class SIWW {
                         signature: param.signature
                     };
                     Object.assign(this, param);
-                    this.networkStruct = new (0, _signInWithSolana.SIWS)(networkPayload);
+                    this.chain = new (0, _signInWithSolana.SIWS)(networkPayload);
                     break;
                 }
             case "starkware":
@@ -133202,10 +133208,10 @@ class SIWW {
                         signature: param.signature
                     };
                     Object.assign(this, param);
-                    this.networkStruct = new (0, _signInWithStarkware.SIWStarkware)(networkPayload);
+                    this.chain = new (0, _signInWithStarkware.SIWStarkware)(networkPayload);
                     break;
                 }
-            case "ethereum":
+            default:
                 {
                     const networkPayload = {
                         header: param.header,
@@ -133213,7 +133219,7 @@ class SIWW {
                         signature: param.signature
                     };
                     Object.assign(this, param);
-                    this.networkStruct = new (0, _signInWithEthereum.SIWE)(networkPayload);
+                    this.chain = new (0, _signInWithEthereum.SIWEthereum)(networkPayload);
                     break;
                 }
         }
@@ -133229,7 +133235,7 @@ class SIWW {
    * implemented.
    * @returns {string} message
    */ toMessage() {
-        return this.networkStruct.toMessage();
+        return this.chain.toMessage();
     }
     /**
    * This method parses all the fields in the object and creates a sign
@@ -133253,7 +133259,37 @@ class SIWW {
    * @param params Parameters to verify the integrity of the message, signature is required.
    * @returns {Promise<SignInWithWeb3Response>} This object if valid.
    */ async verify(params) {
-        return this.networkStruct.verify(params).then();
+        return this.chain.verify(params);
+    }
+}
+class SignatureMeta {
+}
+class Signature {
+    constructor(){
+        (0, _definePropertyDefault.default)(this, "t", void 0);
+        (0, _definePropertyDefault.default)(this, "m", void 0);
+        (0, _definePropertyDefault.default)(this, "s", void 0);
+    }
+}
+class Header {
+    constructor(){
+        (0, _definePropertyDefault.default)(this, "t", void 0);
+    }
+}
+class Payload {
+    constructor(){
+        (0, _definePropertyDefault.default)(this, "domain", void 0);
+        (0, _definePropertyDefault.default)(this, "address", void 0);
+        (0, _definePropertyDefault.default)(this, "statement", void 0);
+        (0, _definePropertyDefault.default)(this, "uri", void 0);
+        (0, _definePropertyDefault.default)(this, "version", void 0);
+        (0, _definePropertyDefault.default)(this, "chainId", void 0);
+        (0, _definePropertyDefault.default)(this, "nonce", void 0);
+        (0, _definePropertyDefault.default)(this, "issuedAt", void 0);
+        (0, _definePropertyDefault.default)(this, "expirationTime", void 0);
+        (0, _definePropertyDefault.default)(this, "notBefore", void 0);
+        (0, _definePropertyDefault.default)(this, "requestId", void 0);
+        (0, _definePropertyDefault.default)(this, "resources", void 0);
     }
 }
 
@@ -133958,7 +133994,7 @@ parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "ErrorTypes", ()=>ErrorTypes);
 parcelHelpers.export(exports, "Header", ()=>Header);
 parcelHelpers.export(exports, "Payload", ()=>Payload);
-parcelHelpers.export(exports, "SIWE", ()=>SIWE);
+parcelHelpers.export(exports, "SIWEthereum", ()=>SIWEthereum);
 parcelHelpers.export(exports, "SignInWithEthereumError", ()=>SignInWithEthereumError);
 parcelHelpers.export(exports, "Signature", ()=>Signature);
 parcelHelpers.export(exports, "SignatureMeta", ()=>SignatureMeta);
@@ -134075,12 +134111,12 @@ var ErrorTypes;
         this.received = received;
     }
 }
-class SIWE {
+class SIWEthereum {
     /**
    * Creates a parsed Sign-In with Ethereum Message object from a
    * string or an object. If a string is used an parser is called to
    * validate the parameter, otherwise the fields are attributed.
-   * @param param {string | SIWE} Sign message as a string or an object.
+   * @param param {string | SIWEthereum} Sign message as a string or an object.
    */ constructor(param){
         (0, _definePropertyDefault.default)(this, "header", void 0);
         (0, _definePropertyDefault.default)(this, "payload", void 0);
