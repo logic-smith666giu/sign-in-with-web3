@@ -24623,16 +24623,13 @@ const MyWallet = ()=>{
     // Generate a message for signing
     // The nonce is generated on the server side 
     function createEthereumMessage() {
-        const payload = {
-            domain: domain,
-            address: publicKey,
-            uri: origin,
-            statement: statement,
-            version: "1",
-            chainId: 1,
-            nonce: "",
-            issuedAt: ""
-        };
+        const payload = new (0, _signInWithWeb3.Payload)();
+        payload.domain = domain;
+        payload.address = publicKey;
+        payload.uri = origin;
+        payload.statement = statement;
+        payload.version = "1";
+        payload.chainId = 1;
         const header = {
             t: "eip191"
         };
@@ -24661,7 +24658,7 @@ const MyWallet = ()=>{
                         children: "Sign Transaction"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 103,
+                        lineNumber: 100,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
@@ -24671,7 +24668,7 @@ const MyWallet = ()=>{
                         value: publicKey
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 104,
+                        lineNumber: 101,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -24681,13 +24678,13 @@ const MyWallet = ()=>{
                         children: " Sign In With Ethereum"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 105,
+                        lineNumber: 102,
                         columnNumber: 21
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/MyWallet.tsx",
-                lineNumber: 102,
+                lineNumber: 99,
                 columnNumber: 17
             }, undefined),
             publicKey == "" && sign == "" && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -24699,12 +24696,12 @@ const MyWallet = ()=>{
                             src: (0, _ethereumLogoPngDefault.default)
                         }, void 0, false, {
                             fileName: "src/MyWallet.tsx",
-                            lineNumber: 113,
+                            lineNumber: 110,
                             columnNumber: 25
                         }, undefined)
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 112,
+                        lineNumber: 109,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
@@ -24712,7 +24709,7 @@ const MyWallet = ()=>{
                         children: "Sign in With Ethereum"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 115,
+                        lineNumber: 112,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -24722,13 +24719,13 @@ const MyWallet = ()=>{
                         children: " Conect Wallet"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 116,
+                        lineNumber: 113,
                         columnNumber: 21
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/MyWallet.tsx",
-                lineNumber: 111,
+                lineNumber: 108,
                 columnNumber: 17
             }, undefined),
             sign && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
@@ -24738,7 +24735,7 @@ const MyWallet = ()=>{
                         children: "Verify Signature"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 123,
+                        lineNumber: 120,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
@@ -24749,7 +24746,7 @@ const MyWallet = ()=>{
                         onChange: (e)=>setSignature(e.target.value)
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 124,
+                        lineNumber: 121,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -24761,10 +24758,7 @@ const MyWallet = ()=>{
                                 s: sign
                             };
                             const payload = siwsMessage.payload;
-                            siwsMessage.verify({
-                                payload,
-                                signature
-                            }).then((resp)=>{
+                            siwsMessage.verify(payload, signature).then((resp)=>{
                                 if (resp.success == true) new (0, _sweetalert2Default.default)("Success", "Signature Verified", "success");
                                 else new (0, _sweetalert2Default.default)("Error", resp.error.type, "error");
                             });
@@ -24772,7 +24766,7 @@ const MyWallet = ()=>{
                         children: "Verify"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 125,
+                        lineNumber: 122,
                         columnNumber: 21
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -24786,7 +24780,7 @@ const MyWallet = ()=>{
                         children: "Back to Wallet"
                     }, void 0, false, {
                         fileName: "src/MyWallet.tsx",
-                        lineNumber: 139,
+                        lineNumber: 136,
                         columnNumber: 21
                     }, undefined)
                 ]
@@ -57234,8 +57228,8 @@ Object.defineProperty(Duplex.prototype, "destroyed", {
 // Implement an async ._write(chunk, encoding, cb), and it'll handle all
 // the drain event emission and buffering.
 "use strict";
-var global = arguments[3];
 var process = require("process");
+var global = arguments[3];
 module.exports = Writable;
 /* <replacement> */ function WriteReq(chunk, encoding, cb) {
     this.chunk = chunk;
@@ -64813,9 +64807,9 @@ http.METHODS = [
 ];
 
 },{"./lib/request":"csW06","./lib/response":"47huq","xtend":"93zjj","builtin-status-codes":"iqSVp","url":"7qjc7"}],"csW06":[function(require,module,exports) {
+var Buffer = require("buffer").Buffer;
 var global = arguments[3];
 var process = require("process");
-var Buffer = require("buffer").Buffer;
 var capability = require("./capability");
 var inherits = require("inherits");
 var response = require("./response");
@@ -65133,9 +65127,9 @@ xhr = null // Help gc
 ;
 
 },{}],"47huq":[function(require,module,exports) {
-var global = arguments[3];
-var process = require("process");
 var Buffer = require("buffer").Buffer;
+var process = require("process");
+var global = arguments[3];
 var capability = require("./capability");
 var inherits = require("inherits");
 var stream = require("readable-stream");
@@ -84589,8 +84583,8 @@ exports.hash = namehash;
 exports.normalize = normalize;
 
 },{"buffer":"fCgem","js-sha3":"2gVEN","idna-uts46-hx":"lDPQ9"}],"2gVEN":[function(require,module,exports) {
-var process = require("process");
 var global = arguments[3];
+var process = require("process");
 /**
  * [js-sha3]{@link https://github.com/emn178/js-sha3}
  *
@@ -116004,8 +115998,8 @@ module.exports = function(iterations, keylen) {
 };
 
 },{}],"T9r9Q":[function(require,module,exports) {
-var process = require("process");
 var global = arguments[3];
+var process = require("process");
 var defaultEncoding;
 /* istanbul ignore next */ if (global.process && global.process.browser) defaultEncoding = "utf-8";
 else if (global.process && global.process.version) {
@@ -133258,8 +133252,35 @@ class SIWWeb3 {
    * Validates the integrity of the object by matching it's signature.
    * @param params Parameters to verify the integrity of the message, signature is required.
    * @returns {Promise<SignInWithWeb3Response>} This object if valid.
-   */ async verify(params) {
-        return this.chain.verify(params);
+   */ async verify(payload, signature, kp) {
+        switch(this.network){
+            case "solana":
+                {
+                    const vp = {
+                        payload,
+                        signature
+                    };
+                    return this.chain.verify(vp);
+                }
+            case "starkware":
+                {
+                    if (!kp) throw new Error("No keypair provided");
+                    const vp = {
+                        payload,
+                        signature,
+                        kp
+                    };
+                    return this.chain.verify(vp);
+                }
+            default:
+                {
+                    const vp = {
+                        payload,
+                        signature
+                    };
+                    return this.chain.verify(vp);
+                }
+        }
     }
 }
 class SignatureMeta {
